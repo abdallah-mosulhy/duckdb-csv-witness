@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "duckdb-csv-witness"
+version = "1.0.0"
+description = "Check what DuckDB actually read against logical CSV records and source line spans."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [{name = "Abdallah Mosulhy"}]
+dependencies = ["duckdb>=1.4.5,<2.1"]
+keywords = ["duckdb", "csv", "data-quality", "etl", "validation"]
+
+[project.urls]
+Repository = "https://github.com/abdallah-mosulhy/duckdb-csv-witness"
+Examples = "https://abdallah-mosulhy.github.io/duckdb-csv-witness/"
+Issues = "https://github.com/abdallah-mosulhy/duckdb-csv-witness/issues"
+
+[project.scripts]
+csv-witness = "csv_witness:main"
+
+[tool.setuptools]
+py-modules = ["csv_witness", "witness_report"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
