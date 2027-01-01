@@ -1,10 +1,17 @@
-# CSV Witness for DuckDB
+# CSV Witness · DuckDB CSV import diagnostics
 
 **Did every CSV record make it into your table?** Compare four real DuckDB imports with a separate parse of the same bytes. Get physical line ranges for unmatched records, column numbers for changes under a unique key, and a tested all-text query when one reproduces the data.
 
-[See four saved reports](https://abdallah-mosulhy.github.io/duckdb-csv-witness/) · [Download Python wheel](https://github.com/abdallah-mosulhy/duckdb-csv-witness/releases/download/v1.0.0/duckdb_csv_witness-1.0.0-py3-none-any.whl) · [Offline examples](https://github.com/abdallah-mosulhy/duckdb-csv-witness/releases/download/v1.0.0/csv-witness-examples.zip) · [العربية](README.ar.md)
+[See four saved reports](https://abdallah-mosulhy.github.io/duckdb-csv-witness/) · [Download Python wheel](https://github.com/abdallah-mosulhy/duckdb-csv-witness/releases/download/v1.0.0/duckdb_csv_witness-1.0.0-py3-none-any.whl) · [Offline examples](https://github.com/abdallah-mosulhy/duckdb-csv-witness/releases/download/v1.0.0/csv-witness-examples.zip) · [العربية](README.ar.md) · [More examples](https://abdallah-mosulhy.github.io/kitfold-html/examples.html)
+
+[![One CSV input → Compare four imports → Trace lost records](walkthrough.gif)](https://abdallah-mosulhy.github.io/duckdb-csv-witness/)
+
+<details>
+<summary>View the original still image</summary>
 
 [![A three-line CSV with two declared records produces zero rows with detection and two rows with a verified schema](preview.png)](https://abdallah-mosulhy.github.io/duckdb-csv-witness/)
+
+</details>
 
 ## Try a three-line failure
 
@@ -98,3 +105,8 @@ Generate the gallery with DuckDB 2.0.1. Optional `node browser.cjs` uses Playwri
 The fixtures exercise reported [prefix skipping](https://github.com/duckdb/duckdb/issues/25827) and [late quoting](https://github.com/duckdb/duckdb/issues/21000). See [DuckDB auto detection](https://duckdb.org/docs/current/data/csv/auto_detection), [CleverCSV](https://clevercsv.readthedocs.io/en/latest/) for dialect detection and [csvclean](https://csvkit.readthedocs.io/en/latest/scripts/csvclean.html) for checking irregular rows.
 
 [MIT](LICENSE) · Independent community project
+
+## Related tools
+
+- [Pairshift](https://github.com/abdallah-mosulhy/pairshift) — See which text IDs become accidental matches after type inference.
+- [Parquet Heads](https://github.com/abdallah-mosulhy/parquet-heads) — See which columns disappear when the first input file changes.
